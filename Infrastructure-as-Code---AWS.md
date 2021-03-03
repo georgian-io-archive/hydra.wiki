@@ -77,8 +77,8 @@ The `container_repository` is responsible for creating a Docker image registry u
 
 Input Variables
 
-| Name | Description | Type | Default |
-|------|-------------|------|---------|
+| Name | Description | Type |
+|------|-------------|------|
 | mlflow\_container\_repository | Name of the Docker container registry to be created | `string` |
 | scan\_on\_push | Scan docker image on push for vulnerabilities | `bool` |
 
@@ -106,7 +106,7 @@ Output Values
 
 | Name | Description |
 |------|-------------|
-| mlflow\_sg\_id | ID of the created security group|
+| mlflow\_sg\_id | ID of the created security group |
 | mlflow\_ecs\_tasks\_role\_arn | ARN of the created IAM role that will execute ECS tasks |
 
 #### networking
@@ -115,8 +115,8 @@ The `networking` module is responsible for creating a database subnet group to b
 
 Input Variables
 
-| Name | Description | Type | Default |
-|------|-------------|------|---------|
+| Name | Description | Type |
+|------|-------------|------|
 | rds\_subnet\_group\_name | Name of the database subnet group to be created | `string` |
 | rds\_subnets | The IDs of the subnets attached to be attached to the RDS subnet group | `list(string)` |
 
@@ -128,11 +128,47 @@ Output Values
 
 #### secrets
 
+The `secrets` module is responsible for randomly generating a username and password and then storing them in Secrets Manager.
 
+Input Variables
+
+| Name | Description | Type |
+|------|-------------|------|
+| username\_length | Number of characters in randomly generated username | `number` |
+| password\_length | Number of characters in randomly generated password | `number` |
+| username\_recovery\_window | Number of days before username secret can be deleted | `number` |
+| password\_recovery\_window | Number of days before password secret can be deleted | `number` |
+| username\_secret\_name | Name of the username secret | `string` |
+| password\_secret\_name | Name of the password secret | `string` |
+
+Output Values
+
+| Name | Description |
+|------|-------------|
+| username | Randomly generated username |
+| username\_arn | ARN of username secret |
+| password | Randomly generated password |
+| password\_arn | ARN of password secret |
 
 #### load_balancing
 
+The `load_balancing` module is responsible for creating an application load balancer to be used in AWS.
 
+Input Variables
+
+| Name | Description | Type |
+|------|-------------|------|
+| vpc\_id | The ID of the VPC to be used for the load balancer | `string` |
+| lb\_name | Name of the application to be created | `string` |
+| lb\_security\_groups | List of the security group IDs to be attached to the load balancer | `list(string)` |
+| lb\_subnets | List of the subnets to be attached to the load balancer (must be at least two) | `list(string)` |
+| lb\_target\_group | Name of the load balancer target group to be created | `string` |
+
+Output Values
+
+| Name | Description |
+|------|-------------|
+| lb\_target\_group\_arn | ARN of the created Load Balancer target group |
 
 #### storage
 
