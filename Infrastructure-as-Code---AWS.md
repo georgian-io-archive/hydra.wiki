@@ -1,28 +1,18 @@
-## AWS
+# Infrastructure as Code - AWS
 
 [Terraform](https://www.terraform.io/) is used to create the underlying infrastructure to support Hydra.
 
-### Remote State
+## Remote State
 
 When working collaboratively on a Terraform project, it is recommended to use remote state and lock files. Remote storage of the state and locks should be done before provisioning the infrastructure. Accomplishing this can be done using a S3 bucket and DynamoDB table to store the state and locks of a Terraform project respectively. To set up this remote backend, complete the following steps.
 
-#### Prerequesites
+### Prerequesites
 - Read and write access to S3 in AWS account
 
-#### Getting Started
+### Getting Started
 1. Configure your [AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-configure.html).
 2. Change directory into `~/hydra/iac/aws/remote_state`.
 3. Create variable definitions file (`.tfvars`) with suited values or manually enter variable values on command line.
-
-    #### Input Variables
-
-    | Name | Description | Type |
-    |------|-------------|------|
-    | remote\_state\_bucket\_name | The name of the bucket that stores the remote state of a Terraform project | `string` |
-    | remote\_locks\_dynamodb\_name | The name of the DynamoDB table that stores the remote locks of a Terraform project | `string` |
-    | remote\_locks\_read\_capacity | The read capacity of the DynamoDB table that stores the remote locks of a Terraform project | `number` |
-    | remote\_locks\_write\_capacity | The write capacity of the DynamoDB table that stores the remote locks of a Terraform project | `number` |
-
 4. Initialize the Terraform project.
 
    ```
@@ -34,14 +24,23 @@ When working collaboratively on a Terraform project, it is recommended to use re
    terraform apply
    ```
 
-### MLflow
+### Input Variables
+
+| Name | Description | Type |
+|------|-------------|------|
+| remote\_state\_bucket\_name | The name of the bucket that stores the remote state of a Terraform project | `string` |
+| remote\_locks\_dynamodb\_name | The name of the DynamoDB table that stores the remote locks of a Terraform project | `string` |
+| remote\_locks\_read\_capacity | The read capacity of the DynamoDB table that stores the remote locks of a Terraform project | `number` |
+| remote\_locks\_write\_capacity | The write capacity of the DynamoDB table that stores the remote locks of a Terraform project | `number` |
+
+## MLflow
 
 [MLflow](https://mlflow.org/) is an open source platform that manages the machine learning lifecycle. In this infrastructure setup, a Docker container is used to run the MLflow tracking server, and is deployed using [ECS Fargate](https://aws.amazon.com/fargate/), where the Docker images will be stored using [ECR](https://aws.amazon.com/ecr/). MLflow logs are stored in an [RDS](https://aws.amazon.com/rds/) MySQL instance whose credentials are stored in [Secrets Manager](https://aws.amazon.com/secrets-manager/), and MLflow models are stored in an [S3](https://aws.amazon.com/s3/) bucket. Autoscaling is set up so that containers will be automatically deployed and destroyed based on demand. To setup this infrastructure, complete the following steps.
 
-#### Prerequisites
+### Prerequisites
 - Read and write access
 
-#### Getting Started
+### Getting Started
 
 1. Configure your [AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-configure.html).
 2. Change directory into `~/hydra/iac/aws/mlflow`.
@@ -69,3 +68,78 @@ When working collaboratively on a Terraform project, it is recommended to use re
     ```
     terraform apply
     ```
+
+### Modules
+
+#### container_repository
+
+The `container_repository` is responsible for creating a Docker image registry using ECR.
+
+Input Variables
+
+| Name | Description | Type | Default |
+|------|-------------|------|---------|
+| mlflow\_container\_repository | Name of the Docker container registry to be created | `string` |
+| scan\_on\_push | Scan docker image on push for vulnerabilities | `bool` |
+
+Output Values
+
+| Name | Description |
+|------|-------------|
+| container\_repository\_url | URL of the created Docker container registry |
+
+#### permissions
+
+The `permissions` module is responsible for creating an IAM role to complete the necessary tasks of ECS and a Security Group to control inbound and outbound traffic.
+
+Input Variables
+
+| Name | Description | Type |
+|------|-------------|------|
+| mlflow\_ecs\_tasks\_role | Name of the IAM role to be created | `string` |
+| ecs\_task\_iam\_policy\_arn | IAM policies to attached to the created IAM role | `list(string)` |
+| mlflow\_sg | Name of the security group to be created | `string` |
+| vpc\_id | The ID of the VPC to be used for the security group | `string` |
+| cidr\_blocks | List of CIDR blocks to allow ingress access | `list(string)` |
+
+Output Values
+
+| Name | Description |
+|------|-------------|
+| mlflow\_sg\_id | ID of the created security group|
+| mlflow\_ecs\_tasks\_role\_arn | ARN of the created IAM role that will execute ECS tasks |
+
+#### networking
+
+The `networking` module is responsible for creating a database subnet group to be associated with an RDS instance.
+
+Input Variables
+
+| Name | Description | Type | Default |
+|------|-------------|------|---------|
+| rds\_subnet\_group\_name | Name of the database subnet group to be created | `string` |
+| rds\_subnets | The IDs of the subnets attached to be attached to the RDS subnet group | `list(string)` |
+
+Output Values
+
+| Name | Description |
+|------|-------------|
+| db\_subnet\_group | Name of the created database subnet group |
+
+#### secrets
+
+
+
+#### load_balancing
+
+
+
+#### storage
+
+
+
+#### task_deployment
+
+
+
+#### autoscaling
