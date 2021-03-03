@@ -176,8 +176,28 @@ The `storage` module is responsible for creating an RDS MySQL instance and S3 bu
 
 Input Variables
 
+| Name | Description | Type |
+|------|-------------|------|
+| mlflow\_artifact\_store | The name of the S3 bucket to be created | `string` |
+| mlflow\_backend\_store\_identifier | The identifier of the RDS database to be created | `string` |
+| allocated\_storage | The allocated storage of the RDS database to be created | `string` |
+| storage\_type | The storage type of the RDS database to be created (in GiB) | `string` |
+| db\_engine\_version | The engine version of the RDS MySQL database | `string` |
+| db\_instance\_class | The instance class of the RDS database to be created | `string` |
+| db\_default\_name | The name of the default database that is created in RDS | `string` |
+| skip\_final\_snapshot | Whether a final snapshot is created immediately before the database is deleted | `bool` |
+| db\_username | The admin username of the database | `string` |
+| db\_password | The admin password of the database | `string` |
+| db\_subnet\_group\_name | The name of the database subnet group | `string` |
+| vpc\_security\_groups | The security groups associated with the database instance | `list(string)` |
 
 Output Values
+
+| Name | Description |
+|------|-------------|
+| db\_host | The hostname of the created RDS MySQL instance |
+| db\_name | The name of the default database name of the RDS MySQL instance |
+| s3\_bucket | The name of the created S3 bucket |
 
 #### task_deployment
 
