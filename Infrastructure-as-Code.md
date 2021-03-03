@@ -66,8 +66,8 @@ When working collaboratively on a Terraform project, it is recommended to use re
    ```
 10. Review and authorize changes to the remaining infrastructure.
 
-   ```
-   terraform apply
-   ```
+    ```
+    terraform apply
+    ```
 
 k
