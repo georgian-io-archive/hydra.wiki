@@ -70,3 +70,4 @@ When working collaboratively on a Terraform project, it is recommended to use re
    terraform apply
    ```
 
+k
