@@ -201,6 +201,56 @@ Output Values
 
 #### task_deployment
 
+The `task_deployment` module is responsible for creating an ECS cluster, a Fargate task definition that runs an MLflow tracking service, and run an ECS service that uses deployed instances of this task.
 
+Input Variables
+
+| Name | Description | Type |
+|------|-------------|------|
+| aws\_region | AWS region | `string` |
+| mlflow\_server\_cluster | Name of MLflow server cluster to be created | `string` |
+| ecs\_service\_name | Name of ECS Fargate service name to be created | `string` |
+| cloudwatch\_log\_group | Name of cloudwatch log group associated with service to be created | `string` |
+| mlflow\_ecs\_task\_family | Name of the ECS task family to be created | `string` |
+| container\_name | Name of the container to be run using a Fargate task | `string` |
+| s3\_bucket\_name | Name of the S3 bucket that will be the artifact store | `string` |
+| s3\_bucket\_folder | Name of the folder in the S3 bucket that will be used to store models | `string` |
+| db\_name | Name of the database that will be used as the backend store | `string` |
+| db\_host | Hostname of the database that will be used as the backend store | `string` |
+| db\_port | Port of the database connection | `string` |
+| docker\_image | URL of the docker image that will be used to run the task in Fargate | `string` |
+| task\_memory | Total memory to be used by a single Fargate task (in MiB) | `number` |
+| task\_cpu | Number of CPU units to be used by a single Fargate task | `number` |
+| admin\_username\_arn | ARN of the RDS admin username secret | `string` |
+| admin\_password\_arn | ARN of the RDS admin password secret | `string` |
+| task\_role\_arn | ARN of the IAM task role | `string` |
+| execution\_role\_arn | ARN of the IAM execution role | `string` |
+| aws\_lb\_target\_group\_arn | ARN of the load balancer target group | `string` |
+| ecs\_service\_subnets | Subnets to be used in the network configuration of the created ECS service | `list(string)` |
+| ecs\_service\_security\_groups | Security groups to be attached to the created ECS service | `list(string)` |
+
+Output Values
+
+| Name | Description |
+|------|-------------|
+| ecs\_service\_name | Name of the created ECS service |
+| ecs\_cluster\_name | Name of the created ECS cluster |
 
 #### autoscaling
+
+The `autoscaling` module is responsible for creating and attaching autoscaling policies based on CPU and memory utilization percentage.
+
+| Name | Description | Type |
+|------|-------------|------|
+| server\_cluster\_name | Name of ECS cluster to create autoscaling policy in | `string` |
+| ecs\_service\_name | Name of ECS service to create autoscaling policy in | `string` |
+| min\_tasks | Minimum number of running tasks in ECS service | `number` |
+| max\_tasks | Maximum number of running tasks in ECS service | `number` |
+| memory\_autoscaling\_policy\_name | Name of memory autoscaling policy to be created | `string` |
+| cpu\_autoscaling\_policy\_name | Name of CPU autoscaling policy to be created | `string` |
+| memory\_autoscale\_in\_cooldown | Cooldown time for scale in based on memory metric (in seconds) | `number` |
+| memory\_autoscale\_out\_cooldown | Cooldown time for scale out based on memory metric (in seconds) | `number` |
+| memory\_autoscale\_target | Target value of memory utilization percentage in each task | `number` |
+| cpu\_autoscale\_in\_cooldown | Cooldown time for scale in based on CPU metric (in seconds) | `number` |
+| cpu\_autoscale\_out\_cooldown | Cooldown time for scale out based on CPU metric (in seconds) | `number` |
+| cpu\_autoscale\_target | Target value of CPU utilization percentage in each task | `number` |
