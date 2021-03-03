@@ -172,7 +172,12 @@ Output Values
 
 #### storage
 
+The `storage` module is responsible for creating an RDS MySQL instance and S3 bucket to be the MLflow backend store and artifact store respectively.
 
+Input Variables
+
+
+Output Values
 
 #### task_deployment
 
