@@ -254,3 +254,51 @@ The `autoscaling` module is responsible for creating and attaching autoscaling p
 | cpu\_autoscale\_in\_cooldown | Cooldown time for scale in based on CPU metric (in seconds) | `number` |
 | cpu\_autoscale\_out\_cooldown | Cooldown time for scale out based on CPU metric (in seconds) | `number` |
 | cpu\_autoscale\_target | Target value of CPU utilization percentage in each task | `number` |
+
+### Useful Commands
+`
+make start
+`
+
+To create an MLflow server running on ECS Fargate from scratch, there is a 3-step process involved:
+
+1. Create the Docker image registry on ECR.
+   ```
+   terraform apply -target=module.container_repository.aws_ecr_repository.mlflow_container_repository
+   ```
+2. Push the local Dockerfile to ECR.
+
+   ```
+   bash docker_push.sh
+   ```
+3. Review and authorize changes to the remaining infrastructure.
+
+   ```
+   terraform apply
+   ```
+
+The process of running these steps can be done using `make start`.
+
+`
+make update_container
+`
+
+To update the base image that is used to run the MLflow server in ECS, there is a 3-step process involved:
+
+1. Destroy the existing services and its dependent services.
+
+   ```
+   terraform destroy -target=module.task_deployment.aws_ecs_service.service
+   ```
+2. Push the local Dockerfile to ECR.
+
+   ```
+   bash docker_push.sh
+   ```
+3. Re-apply and authorize the changes to create the service in ECS.
+
+   ```
+   terraform apply
+   ```
+
+The process of running these steps can be done using `make update_container`.
