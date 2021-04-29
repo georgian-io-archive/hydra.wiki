@@ -33,12 +33,16 @@ When working collaboratively on a Terraform project, it is recommended to use re
 | remote\_locks\_read\_capacity | The read capacity of the DynamoDB table that stores the remote locks of a Terraform project | `number` |
 | remote\_locks\_write\_capacity | The write capacity of the DynamoDB table that stores the remote locks of a Terraform project | `number` |
 
+## Batch
+
+[Batch](https://aws.amazon.com/batch/) is a cloud service that allows to run large-scale batch computing jobs using AWS. Batch relies on AWS ECS container instances to run containerized batch jobs, and is able to dynamically scale in allocated CPUs based on different demands. These jobs are submitted to job queues where they reside until they can be scheduled to run in a compute environment.
+
 ## MLflow
 
 [MLflow](https://mlflow.org/) is an open source platform that manages the machine learning lifecycle. In this infrastructure setup, a Docker container is used to run the MLflow tracking server, and is deployed using [ECS Fargate](https://aws.amazon.com/fargate/), where the Docker images will be stored using [ECR](https://aws.amazon.com/ecr/). MLflow logs are stored in an [RDS](https://aws.amazon.com/rds/) MySQL instance whose credentials are stored in [Secrets Manager](https://aws.amazon.com/secrets-manager/), and MLflow models are stored in an [S3](https://aws.amazon.com/s3/) bucket. Autoscaling is set up so that containers will be automatically deployed and destroyed based on demand. To setup this infrastructure, complete the following steps.
 
 ### Prerequisites
-- Read and write access
+- Read and write access to several AWS services
 
 ### Getting Started
 
