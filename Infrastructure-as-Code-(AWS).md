@@ -53,13 +53,18 @@ To support jobs being run using Batch in Hydra, this infrastructure setup suppor
    ```
    terraform init
    ```
-6. Change directory into `~/hydra/iac/aws/batch/modules/lambda/function`. Execute the following command
+6. **NOTE**: Step 7 and 8 can be completed together using `make build_lambda`.
+7. Change directory into `~/hydra/iac/aws/batch/modules/lambda/function`. Execute the following command
 
    ```
-   pip install pymysql sqlalchemy -t
+   pip3 install pymysql sqlalchemy -t .
    ```
-   Next, select all folders and files in this directory and compress into a ZIP file named `batch_lambda.zip`.
-7. Review and authorize changes to the infrastructure.
+8. Next, select all folders and files in this directory and compress into a ZIP file named `batch_lambda.zip`.
+
+   ```
+   zip -r batch_lambda.zip .
+   ```
+9. Change directory into `~/hydra/iac/aws/batch`. Review and authorize changes to the infrastructure.
 
    ```
    terraform apply
