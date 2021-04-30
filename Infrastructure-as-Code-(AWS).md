@@ -35,14 +35,19 @@ When working collaboratively on a Terraform project, it is recommended to use re
 
 ## Batch
 
-[Batch](https://aws.amazon.com/batch/) is a cloud service that allows to run large-scale batch computing jobs using AWS. Batch relies on AWS ECS container instances to run containerized batch jobs, and is able to dynamically scale in allocated CPUs based on different demands. These jobs are submitted to job queues where they reside until they can be scheduled to run in a compute environment.
+[Batch](https://aws.amazon.com/batch/) is a cloud service that allows to run large-scale batch computing jobs using AWS. Batch relies on [compute environments](https://docs.aws.amazon.com/batch/latest/userguide/compute_environments.html), which contain [AWS ECS container instances](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ECS_instances.html) to run containerized batch jobs, and is able to dynamically scale in allocated CPUs based on different demands. These jobs are submitted to [job queues](https://docs.aws.amazon.com/batch/latest/userguide/job_queues.html) where they reside until they can be scheduled to run in a compute environment.
+
+To support jobs being run using Batch in Hydra, this infrastructure setup supports tracking job metadata from Hydra using an [RDS](https://aws.amazon.com/rds/) MySQL instance whose credentials are stored in [Secrets Manager](https://aws.amazon.com/secrets-manager/). This database is initialized using a table setup SQL script that defines the schemas to be used within tables of the database, which is stored as a [S3](https://aws.amazon.com/s3/) bucket object. Once the database has been created, a [lambda function](https://aws.amazon.com/lambda/) is invoked using Terraform that will sequentially execute the data definition commands within the SQL script into the newly created database.
+
+### Prerequisites
+- Read and write access to all above mentioned services on your AWS account
 
 ## MLflow
 
 [MLflow](https://mlflow.org/) is an open source platform that manages the machine learning lifecycle. In this infrastructure setup, a Docker container is used to run the MLflow tracking server, and is deployed using [ECS Fargate](https://aws.amazon.com/fargate/), where the Docker images will be stored using [ECR](https://aws.amazon.com/ecr/). MLflow logs are stored in an [RDS](https://aws.amazon.com/rds/) MySQL instance whose credentials are stored in [Secrets Manager](https://aws.amazon.com/secrets-manager/), and MLflow models are stored in an [S3](https://aws.amazon.com/s3/) bucket. Autoscaling is set up so that containers will be automatically deployed and destroyed based on demand. To setup this infrastructure, complete the following steps.
 
 ### Prerequisites
-- Read and write access to several AWS services
+- Read and write access to all above mentioned services on your AWS account
 
 ### Getting Started
 
