@@ -224,7 +224,7 @@ Output Variables
 make destroy
 `
 
-To destroy all of the Batch associated infrastructure in Hydra created with Terraform, thre is a 3-step process involved:
+To destroy all of the Batch associated infrastructure in Hydra created with Terraform, there is a 3-step process involved:
 
 1. Destroy all the job queues managed by this Terraform project.
    ```
@@ -263,6 +263,8 @@ The process of running these steps can be done using `make build_lambda`.
 ## MLflow
 
 [MLflow](https://mlflow.org/) is an open source platform that manages the machine learning lifecycle. In this infrastructure setup, a Docker container is used to run the MLflow tracking server, and is deployed using [ECS Fargate](https://aws.amazon.com/fargate/), where the Docker images will be stored using [ECR](https://aws.amazon.com/ecr/). MLflow logs are stored in an [RDS](https://aws.amazon.com/rds/) MySQL instance whose credentials are stored in [Secrets Manager](https://aws.amazon.com/secrets-manager/), and MLflow models are stored in an [S3](https://aws.amazon.com/s3/) bucket. Autoscaling is set up so that containers will be automatically deployed and destroyed based on demand. To setup this infrastructure, complete the following steps.
+
+**NOTE**: In this infrastructure build, please ensure that when tracking jobs using a new experiment name, be sure to create the experiment using the MLflow UI _before_ tracking jobs under this experiment.
 
 ### Prerequisites
 - Read and write access to all above mentioned services on your AWS account
