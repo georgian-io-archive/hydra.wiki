@@ -138,15 +138,37 @@ Output Values
 |------|-------------|
 | db\_subnet\_group | Name of the created database subnet group |
 
-
 #### storage
 
 The `storage` module is responsible for creating an RDS MySQL instance and storing the table setup SQL script as an S3 object.
 
 Input Variables
 
-Output Variables
+| Name | Description | Type |
+|------|-------------|------|
+| table\_setup\_script\_bucket\_name | The name of the S3 bucket that will store the table setup script | string |
+| table\_setup\_script\_bucket\_key | The key of the S3 bucket that will store the table setup script | string |
+| table\_setup\_script\_local\_path | The local path of the SQL script to be executed in RDS | string |
+| batch\_backend\_store\_identifier | The identifier of the RDS database to be created | `string` |
+| allocated\_storage | The allocated storage of the RDS database to be created | `string` |
+| storage\_type | The storage type of the RDS database to be created (in GiB) | `string` |
+| db\_engine\_version | The engine version of the RDS MySQL database | `string` |
+| db\_instance\_class | The instance class of the RDS database to be created | `string` |
+| db\_default\_name | The name of the default database that is created in RDS | `string` |
+| skip\_final\_snapshot | Whether a final snapshot is created immediately before the database is deleted | `bool` |
+| db\_username | The admin username of the database | `string` |
+| db\_password | The admin password of the database | `string` |
+| db\_subnet\_group\_name | The name of the database subnet group | `string` |
+| vpc\_security\_groups | The security groups associated with the database instance | `list(string)` |
+| publicly\_accessible | Whether the RDS instance is made is made publicly accessible | `bool` |
 
+Output Values
+
+| Name | Description |
+|------|-------------|
+| db\_host | The hostname of the created RDS MySQL instance |
+| table\_setup\_script\_bucket\_name | S3 Bucket that stores the table setup SQL script |
+| table\_setup\_script\_bucket\_key | S3 Key of bucket that stores the table setup SQL script |
 
 #### batch
 
