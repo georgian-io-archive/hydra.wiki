@@ -74,15 +74,97 @@ To support jobs being run using Batch in Hydra, this infrastructure setup suppor
 
 #### permissions
 
+The `permissions` module is responsible for creating IAM roles with appropriate permissions to attach to the computer environment service, computer environment instance, and the lambda function.
+
+Input Variables
+
+| Name | Description | Type |
+|------|-------------|------|
+| compute\_envionment\_service\_role\_name | IAM name of the compute environment service role | `string` |
+| compute\_envionment\_service\_iam\_policy\_arn | IAM policies attached to compute environment service role | `list(string)` |
+| compute\_envionment\_instance\_role\_name | IAM name of the compute environment instance role | `string` |
+| compute\_envionment\_instance\_iam\_policy\_arn | IAM policies attached to compute environment instance role | `list(string)` |
+| lambda\_service\_role\_name | IAM name of the lambda function service role | `string` |
+| lambda\_service\_iam\_policy\_arn | IAM policies attached to the lambda function service role | `list(string)` |
+
+
+Output Variables
+
+| Name | Description | Type |
+|------|-------------|------|
+| compute\_environment\_service\_role\_arn | ARN of IAM role of the compute environment service role | string |
+| compute\_environmnet\_instance\_profile\_arn | ARN of the IAM compute environment instance profile | string |
+| lambda\_service\_role\_arn | ARN of the IAM lambda function service role | string |
+
+
 #### secrets
+
+The `secrets` module is responsible for randomly generating a username and password and then storing them in Secrets Manager.
+
+Input Variables
+
+| Name | Description | Type |
+|------|-------------|------|
+| username\_length | Number of characters in randomly generated username | `number` |
+| password\_length | Number of characters in randomly generated password | `number` |
+| username\_recovery\_window | Number of days before username secret can be deleted | `number` |
+| password\_recovery\_window | Number of days before password secret can be deleted | `number` |
+| username\_secret\_name | Name of the username secret | `string` |
+| password\_secret\_name | Name of the password secret | `string` |
+
+Output Values
+
+| Name | Description |
+|------|-------------|
+| username | Randomly generated username |
+| username\_secret | Secret name of the username of the RDS instance |
+| password | Randomly generated password |
+| password\_secret | Secret name of the password of the RDS instance |
 
 #### networking
 
+The `networking` module is responsible for creating a database subnet group to be associated with an RDS instance.
+
+Input Variables
+
+| Name | Description | Type |
+|------|-------------|------|
+| rds\_subnet\_group\_name | Name of the database subnet group to be created | `string` |
+| rds\_subnets | The IDs of the subnets attached to be attached to the RDS subnet group | `list(string)` |
+
+Output Values
+
+| Name | Description |
+|------|-------------|
+| db\_subnet\_group | Name of the created database subnet group |
+
+
 #### storage
+
+The `storage` module is responsible for creating an RDS MySQL instance and storing the table setup SQL script as an S3 object.
+
+Input Variables
+
+Output Variables
+
 
 #### batch
 
+The `batch` module is responsible for dynamically creating job queues and compute environments in AWS Batch.
+
+Input Variables
+
+Output Variables
+
+
 #### lambda
+
+The `lambda` module is responsible for building a lambda function with handler `batch_lambda.initialize_db`, and invoking this function.
+
+Input Variables
+
+Output Variables
+
 
 ### Useful Commands
 `
