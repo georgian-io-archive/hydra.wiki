@@ -90,12 +90,11 @@ Input Variables
 
 Output Variables
 
-| Name | Description | Type |
-|------|-------------|------|
-| compute\_environment\_service\_role\_arn | ARN of IAM role of the compute environment service role | string |
-| compute\_environmnet\_instance\_profile\_arn | ARN of the IAM compute environment instance profile | string |
-| lambda\_service\_role\_arn | ARN of the IAM lambda function service role | string |
-
+| Name | Description |
+|------|-------------|
+| compute\_environment\_service\_role\_arn | ARN of IAM role of the compute environment service role |
+| compute\_environmnet\_instance\_profile\_arn | ARN of the IAM compute environment instance profile |
+| lambda\_service\_role\_arn | ARN of the IAM lambda function service role |
 
 #### secrets
 
@@ -176,8 +175,21 @@ The `batch` module is responsible for dynamically creating job queues and comput
 
 Input Variables
 
-Output Variables
-
+| Name | Description | Type |
+|------|-------------|------|
+| aws\_region | AWS Region | string |
+| compute\_environments | List of maps of compute environments to be created; map key name is 'name', map value name is 'instance_type' | list |
+| compute\_environment\_instance\_profile\_arn | ARN of the instance profile to be used in compute environment | string |
+| compute\_environment\_resource\_type | Resource type to be used in compute environment: Valid options are 'EC2' or 'SPOT' | string |
+| compute\_environment\_max\_vcpus | Maximum vCPUs that the compute environment should maintain | number |
+| compute\_environment\_min\_vcpus | Minimum vCPUs that the compute environment should maintain | number |
+| compute\_environment\_security\_group\_ids | EC2 security groups associated with instances within compute environment | list(string) |
+| compute\_environment\_service\_role\_arn | ARN of the IAM role allowing Batch to call other services | string |
+| compute\_environment\_subnets | Subnets that compute resources are launched in | list(string) |
+| compute\_environment\_type | The type of the compute environment: Valid options are 'MANAGED' or 'UNMANAGED' | string |
+| job\_queues | List of maps of compute environments to be created; map key name is 'name', map value name is 'compute_environment' | list |
+| job\_queue\_priority | Priority of the job queue | number |
+| job\_queue\_state | The state of the job queue: Valid options are 'ENABLED' or 'DISABLED' | string |
 
 #### lambda
 
@@ -185,8 +197,27 @@ The `lambda` module is responsible for building a lambda function with handler `
 
 Input Variables
 
+| Name | Description | Type |
+|------|-------------|------|
+| aws\_region | AWS region | string |
+| lambda\_service\_role\_arn | ARN of the IAM lambda function service role | string |
+| lambda\_function\_file\_path | File path of the lambda ZIP file that will be executed | string |
+| lambda\_function\_timeout | Timeout of the executed lambda function | number |
+| lambda\_function\_name | Name of the lambda function that will be created | string |
+| lambda\_security\_group\_ids | List of security groups to attach lambda function to | list(string) |
+| lambda\_subnets | List of subnets to attach lambda function to | list(string) |
+| database\_hostname | Hostname of the Batch RDS instance | string |
+| database\_username\_secret | Secret name of the Batch RDS Username | string |
+| database\_password\_secret | Secret name of the Batch RDS Password | string |
+| database\_default\_name | Default database name created in RDS instance | string |
+| table\_setup\_script\_bucket\_name | The name of the S3 bucket that will store the table setup script | string |
+| table\_setup\_script\_bucket\_key | The key of the S3 bucket that will store the table setup script | string |
+
 Output Variables
 
+| Name | Description |
+|------|-------------|
+| lambda\_invocation\_response | Output of the invoked lambda function initializing the batch database |
 
 ### Useful Commands
 `
