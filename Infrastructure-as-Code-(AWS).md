@@ -108,6 +108,23 @@ To destroy all of the Batch associated infrastructure in Hydra created with Terr
 
 The process of running these steps can be done using `make destroy`.
 
+`
+make build_lambda
+`
+
+1. Install the PyPI libraries `pymysql` and `sqlalchemy` locally in the path `~/hydra/iac/aws/batch/modules/lambda/function`.
+
+   ```
+   pip3 install pymysql sqlalchemy -t ./modules/lambda/function
+   ```
+2. Change directory into the path `~/hydra/iac/aws/batch/modules/lambda/function`, create a ZIP file called `batch_lambda.zip` compressing all existing files in this path, and change directory back into the path `~/hydra/iac/aws/batch`.
+
+   ```
+   cd ./modules/lambda/function; zip -r batch_lambda.zip .; cd ../../..
+   ```
+
+The process of running these steps can be done using `make build_lambda`.
+
 ## MLflow
 
 [MLflow](https://mlflow.org/) is an open source platform that manages the machine learning lifecycle. In this infrastructure setup, a Docker container is used to run the MLflow tracking server, and is deployed using [ECS Fargate](https://aws.amazon.com/fargate/), where the Docker images will be stored using [ECR](https://aws.amazon.com/ecr/). MLflow logs are stored in an [RDS](https://aws.amazon.com/rds/) MySQL instance whose credentials are stored in [Secrets Manager](https://aws.amazon.com/secrets-manager/), and MLflow models are stored in an [S3](https://aws.amazon.com/s3/) bucket. Autoscaling is set up so that containers will be automatically deployed and destroyed based on demand. To setup this infrastructure, complete the following steps.
