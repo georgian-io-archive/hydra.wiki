@@ -42,6 +42,67 @@ To support jobs being run using Batch in Hydra, this infrastructure setup suppor
 ### Prerequisites
 - Read and write access to all above mentioned services on your AWS account
 
+### Getting Started
+
+1. Configure your [AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-configure.html).
+2. Change directory into `~/hydra/iac/aws/batch`.
+3. In `main.tf`, set the appropriate `bucket`, `region`, and `dynamodb_table` values to the remote backend that was created earlier. Set the `key` value to the path that the state and locks will be stored.
+4. Create variable definitions file (`.tfvars`) with suited values or manually enter variable values on command line.
+5. Initialize the Terraform project
+
+   ```
+   terraform init
+   ```
+6. Change directory into `~/hydra/iac/aws/batch/modules/lambda/function`. Execute the following command
+
+   ```
+   pip install pymysql sqlalchemy -t
+   ```
+   Next, select all folders and files in this directory and compress into a ZIP file named `batch_lambda.zip`.
+7. Review and authorize changes to the infrastructure.
+
+   ```
+   terraform apply
+   ```
+
+### Modules
+
+#### permissions
+
+#### secrets
+
+#### networking
+
+#### storage
+
+#### batch
+
+#### lambda
+
+### Useful Commands
+`
+make destroy
+`
+
+To destroy all of the Batch associated infrastructure in Hydra created with Terraform, thre is a 3-step process involved:
+
+1. Destroy all the job queues managed by this Terraform project.
+   ```
+   terraform destroy -target=module.batch.aws_batch_job_queue.batch_job_queue
+   ```
+2. Destroy all of the compute environments managed by this Terraform project.
+
+   ```
+   terraform destroy -target=module.batch.aws_batch_compute_environment.batch_compute_environment
+   ```
+3. Destroy all remaining infrastructure managed by this Terraform project.
+
+   ```
+   terraform destroy
+   ```
+
+The process of running these steps can be done using `make destroy`.
+
 ## MLflow
 
 [MLflow](https://mlflow.org/) is an open source platform that manages the machine learning lifecycle. In this infrastructure setup, a Docker container is used to run the MLflow tracking server, and is deployed using [ECS Fargate](https://aws.amazon.com/fargate/), where the Docker images will be stored using [ECR](https://aws.amazon.com/ecr/). MLflow logs are stored in an [RDS](https://aws.amazon.com/rds/) MySQL instance whose credentials are stored in [Secrets Manager](https://aws.amazon.com/secrets-manager/), and MLflow models are stored in an [S3](https://aws.amazon.com/s3/) bucket. Autoscaling is set up so that containers will be automatically deployed and destroyed based on demand. To setup this infrastructure, complete the following steps.
